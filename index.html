@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Dustbin Monitor</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗑️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-state="idle">
+<header class="top">
+  <div>
+    <h1 id="locName">AI Dustbin Monitor</h1>
+    <p id="binName" class="sub"></p>
+  </div>
+  <div class="clock" id="clock"></div>
+</header>
+
+<main>
+  <section class="monitor">
+    <div class="viewport">
+      <video id="video" playsinline muted autoplay></video>
+      <img id="preview" alt="" hidden>
+      <div class="placeholder" id="placeholder">Camera is off</div>
+      <div class="badge" id="badge">IDLE</div>
+    </div>
+    <div class="controls">
+      <button id="btnStart" class="primary">Start camera</button>
+      <button id="btnStop" disabled>Stop</button>
+      <button id="btnSwitch" disabled>Flip camera</button>
+      <label class="file">Test with photo<input type="file" id="fileInput" accept="image/*" hidden></label>
+      <button id="btnNotif">Enable alerts</button>
+    </div>
+    <p id="msg" class="msg">Loading model…</p>
+  </section>
+
+  <section class="panel">
+    <h2>Fill level</h2>
+    <div class="meter">
+      <div class="bar"><span id="barFull"></span></div>
+      <div class="meter-labels"><span>Empty <b id="pEmpty">–</b></span><span>Full <b id="pFull">–</b></span></div>
+    </div>
+    <div class="status" id="statusText">Waiting for camera</div>
+
+    <h2>Apartments</h2>
+    <ul class="apts" id="apts"></ul>
+    <p class="hint">Alerts go to all four apartments. The one marked <em>on duty</em> rotates daily.</p>
+
+    <h2>Alert log</h2>
+    <ul class="log" id="log"></ul>
+    <button id="btnClear" class="link">Clear log</button>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="alert" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.7.4/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.4/dist/teachablemachine-image.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
